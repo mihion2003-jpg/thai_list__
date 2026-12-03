@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐘 THAILAND DODGEBALL CHECKLIST 🏐</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Outfit (スタイリッシュ英字) & Zen Maru Gothic (丸みのある洗練された日本語) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Outfit"', 'sans-serif'],
+            display: ['"Outfit"', '"Zen Maru Gothic"', 'sans-serif'],
+          },
+          colors: {
+            violetBase: '#FAF8FF',
+            violetSoft: '#F3E8FF',
+            violetTint: '#EDE9FE',
+            violetBorder: '#DDD6FE',
+            violetLight: '#C4B5FD',
+            violetMain: '#A78BFA',
+            violetDeep: '#7C3AED',
+            lavenderPink: '#F5D0FE',
+            inkMain: '#2E2344',
+            inkSub: '#786B94',
+          },
+          boxShadow: {
+            'glass': '0 10px 30px -5px rgba(167, 139, 250, 0.14), 0 4px 12px -2px rgba(124, 58, 237, 0.05)',
+            'pill': '0 6px 20px -3px rgba(167, 139, 250, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #FAF8FF;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(245, 208, 254, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(196, 181, 253, 0.4) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(237, 233, 254, 0.6) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: #2E2344;
+    }
+
+    /* ぞうさんアニメーション */
+    .elephant-stage {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .elephant-stage.cheer {
+      animation: elephantHop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes elephantHop {
+      0% { transform: scale(1) translateY(0) rotate(0deg); }
+      35% { transform: scale(1.1) translateY(-9px) rotate(-4deg); }
+      70% { transform: scale(0.97) translateY(0) rotate(3deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    .ele-ear {
+      transform-origin: 54px 48px;
+      animation: earSwing 3.6s ease-in-out infinite;
+    }
+
+    @keyframes earSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+
+    .ele-sparkle {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .elephant-stage.cheer .ele-sparkle,
+    .elephant-stage.complete .ele-sparkle {
+      opacity: 1;
+      animation: sparkleFloat 1.2s ease-out infinite;
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(4px) scale(0.75); opacity: 0; }
+      45% { opacity: 1; }
+      100% { transform: translateY(-10px) scale(1.12); opacity: 0; }
+    }
+
+    /* カスタムチェックボックス */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9px;
+      border: 2px solid #C4B5FD;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .custom-check:hover {
+      border-color: #A78BFA;
+      background-color: #FAF8FF;
+    }
+
+    .custom-check:checked {
+      background: linear-gradient(135deg, #A78BFA 0%, #C084FC 100%);
+      border-color: transparent;
+      transform: scale(1.08);
+      box-shadow: 0 3px 10px rgba(167, 139, 250, 0.4);
+    }
+
+    .custom-check:checked::after {
+      content: '';
+      width: 6px;
+      height: 11px;
+      border: solid #FFFFFF;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    /* モーダルアニメーション */
+    .modal-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-16 selection:bg-violetSoft selection:text-violetDeep">
+
+  <div class="max-w-xl mx-auto px-4 pt-5 sm:pt-8">
+
+    <!-- ヘッダー＆ぞうさんヒーローカード -->
+    <header class="bg-white/90 backdrop-blur-md rounded-[30px] p-5 sm:p-6 shadow-glass border border-violetBorder/80 mb-5 relative overflow-hidden">
+      <!-- 右上の淡いオーラ装飾 -->
+      <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-br from-lavenderPink/40 to-violetLight/30 blur-2xl"></div>
+
+      <!-- トップバー -->
+      <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+        <span class="inline-flex items-center gap-1.5 bg-violetSoft/90 border border-violetBorder text-violetDeep font-display font-bold text-[11px] tracking-wider uppercase px-3 py-1 rounded-full">
+          <span>🇹🇭</span>
+          <span>THAILAND WORLD CHAMPIONSHIP</span>
+        </span>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="text-xs font-bold text-inkSub hover:text-violetDeep bg-violetBase hover:bg-violetSoft border border-violetBorder/80 px-3 py-1 rounded-full transition-colors cursor-pointer"
+        >
+          ↻ リセット
+        </button>
+      </div>
+
+      <!-- ぞうさん＆タイトルエリア -->
+      <div class="flex items-center gap-4 mb-5 relative z-10">
+        <!-- パステルバイオレットのオリジナルぞうさんSVG -->
+        <div
+          id="elephant-mascot"
+          onclick="triggerElephantCheer()"
+          title="タップして応援！"
+          class="elephant-stage w-24 h-24 sm:w-26 sm:h-26 rounded-[26px] bg-gradient-to-br from-violetSoft via-white to-lavenderPink/50 border border-violetBorder flex items-center justify-center shrink-0 cursor-pointer shadow-sm"
+        >
+          <svg viewBox="0 0 120 120" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- キラキラ＆ハートエフェクト -->
+            <g class="ele-sparkle">
+              <path d="M97 29C97 25.8 101.5 24.5 103.5 27.6C105.5 24.5 110 25.8 110 29C110 33.2 103.5 37.5 103.5 37.5C103.5 37.5 97 33.2 97 29Z" fill="#E879F9"/>
+              <path d="M90 16L91.5 20.5L96 22L91.5 23.5L90 28L88.5 23.5L84 22L88.5 20.5L90 16Z" fill="#A78BFA"/>
+              <circle cx="110" cy="43" r="2.2" fill="#C084FC"/>
+            </g>
+
+            <!-- ぞうさんの後ろ足・体（パステルラベンダー） -->
+            <rect x="31" y="76" width="13" height="21" rx="6.5" fill="#B69DF8"/>
+            <rect x="54" y="76" width="13" height="21" rx="6.5" fill="#C4B5FD"/>
+            <rect x="25" y="51" width="50" height="36" rx="18" fill="#C4B5FD"/>
+            <!-- くるんとしたしっぽ -->
+            <path d="M25 65C19 65 17 70 20 74" stroke="#B69DF8" stroke-width="3.8" stroke-linecap="round"/>
+
+            <!-- ぞうさんの頭＆お鼻 -->
+            <circle cx="65" cy="49" r="21.5" fill="#DDD6FE"/>
+            <path d="M83 53C95 53 102 45 99 36C97 31 91 32 91 37C91 41 86 44 81 44" stroke="#DDD6FE" stroke-width="10.5" stroke-linecap="round"/>
+
+            <!-- 大きなお耳（パタパタ動く） -->
+            <g class="ele-ear">
+              <ellipse cx="53" cy="51" rx="11.5" ry="15.5" transform="rotate(-10 53 51)" fill="#B69DF8"/>
+              <ellipse cx="53" cy="51" rx="6.5" ry="10" transform="rotate(-10 53 51)" fill="#F5D0FE"/>
+            </g>
+
+            <!-- ティーン向けトレンド：ホワイトフレームのミニサングラス＆リボン -->
+            <rect x="66" y="39" width="11" height="7" rx="3.5" fill="#2E2344" stroke="#FFFFFF" stroke-width="1.6"/>
+            <rect x="79" y="39" width="10" height="7" rx="3.5" fill="#2E2344" stroke="#FFFFFF" stroke-width="1.6"/>
+            <line x1="77" y1="42" x2="79" y2="42" stroke="#FFFFFF" stroke-width="1.6"/>
+            <!-- サングラスのキラッと反射 -->
+            <line x1="69" y1="41" x2="72" y2="44" stroke="#E9D5FF" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="82" y1="41" x2="85" y2="44" stroke="#E9D5FF" stroke-width="1.2" stroke-linecap="round"/>
+
+            <!-- 頭の上のトレンドリボン -->
+            <path d="M62 27L55 22V32L62 27Z" fill="#E879F9"/>
+            <path d="M62 27L69 22V32L62 27Z" fill="#E879F9"/>
+            <circle cx="62" cy="27" r="2.5" fill="#FFFFFF"/>
+
+            <!-- ほっぺ -->
+            <ellipse cx="77" cy="51" rx="4" ry="2.2" fill="#F0ABFC" opacity="0.85"/>
+
+            <!-- 抱えているホワイト×バイオレットのドッジボール -->
+            <circle cx="76" cy="76" r="13.5" fill="#FFFFFF" stroke="#A78BFA" stroke-width="2.2"/>
+            <path d="M65.5 70.5C71.5 74.5 80.5 74.5 86.5 70.5" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/>
+            <path d="M65.5 81.5C71.5 77.5 80.5 77.5 86.5 81.5" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-inkMain leading-snug mb-2">
+            タイ遠征ドッジボール<br>準備チェックリスト
+          </h1>
+          <div id="elephant-speech" class="inline-block bg-violetBase border border-violetBorder/90 rounded-2xl px-3.5 py-1.5 text-xs sm:text-[13px] font-bold text-violetDeep leading-relaxed">
+            パオ〜ン！タイ遠征の準備をはじめよう🐘💜
+          </div>
+        </div>
+      </div>
+
+      <!-- 進捗プログレスバー -->
+      <div class="bg-violetBase/90 border border-violetBorder/60 rounded-2xl px-4 py-3 relative z-10">
+        <div class="flex items-baseline justify-between mb-1.5">
+          <span id="progress-label" class="text-xs sm:text-sm font-bold text-inkMain">
+            🧳 パッキングの進捗
+          </span>
+          <div class="flex items-baseline gap-1.5 font-display">
+            <span id="progress-percent" class="text-lg sm:text-xl font-extrabold text-violetDeep">0%</span>
+            <span id="progress-count" class="text-xs font-semibold text-inkSub">(0/0)</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-violetTint rounded-full overflow-hidden">
+          <div
+            id="progress-fill"
+            class="h-full w-0 rounded-full bg-gradient-to-r from-violetMain via-purple-400 to-fuchsia-400 transition-all duration-500 ease-out"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2つのメインタブ切り替え -->
+    <nav class="grid grid-cols-2 gap-2.5 mb-5" aria-label="リスト切り替え">
+      <button
+        type="button"
+        id="tab-packing"
+        onclick="switchTab('packing')"
+        class="py-3.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-violetMain to-purple-500 text-white shadow-pill"
+      >
+        <span class="text-base">🧳</span>
+        <span>パッキングリスト</span>
+      </button>
+      <button
+        type="button"
+        id="tab-shopping"
+        onclick="switchTab('shopping')"
+        class="py-3.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-white/90 text-inkSub border border-violetBorder hover:border-violetMain hover:text-violetDeep"
+      >
+        <span class="text-base">🛒</span>
+        <span>事前準備・買い物</span>
+      </button>
+    </nav>
+
+    <!-- ジャンル＆アイテム一覧 -->
+    <main id="category-list" class="space-y-4"></main>
+
+    <!-- 新しいジャンル追加ボタン -->
+    <div class="mt-5">
+      <button
+        type="button"
+        onclick="openCategoryModal()"
+        class="w-full py-3.5 px-4 rounded-2xl bg-white/80 hover:bg-white border-2 border-dashed border-violetLight hover:border-violetMain text-violetDeep font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer shadow-sm"
+      >
+        <span class="text-base">＋</span>
+        <span>新しいジャンルを追加する</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ジャンル追加モーダル -->
+  <div
+    id="category-modal"
+    onclick="if(event.target===this) closeCategoryModal()"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-inkMain/30 backdrop-blur-xs p-4"
+  >
+    <div class="modal-pop bg-white rounded-[28px] border border-violetBorder shadow-glass w-full max-w-sm p-6">
+      <h2 class="text-base font-black text-center text-inkMain mb-4">
+        🐘 新しいジャンルを追加
+      </h2>
+
+      <p class="text-xs font-bold text-inkSub mb-2">アイコンを選ぶ</p>
+      <div id="emoji-grid" class="grid grid-cols-6 gap-1.5 mb-4"></div>
+
+      <p class="text-xs font-bold text-inkSub mb-1.5">ジャンル名</p>
+      <input
+        type="text"
+        id="new-category-name"
+        maxlength="25"
+        placeholder="例：お土産・コスメ"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-violetBase border border-violetBorder focus:border-violetMain focus:bg-white outline-none text-sm font-bold text-inkMain placeholder:text-inkSub/50 mb-5 transition-colors"
+      />
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="closeCategoryModal()"
+          class="py-2.5 rounded-xl bg-violetBase hover:bg-violetTint text-inkSub font-bold text-sm transition-colors cursor-pointer"
+        >
+          キャンセル
+        </button>
+        <button
+          type="button"
+          onclick="addCategory()"
+          class="py-2.5 rounded-xl bg-gradient-to-r from-violetMain to-purple-500 text-white font-bold text-sm shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+        >
+          追加する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div
+    id="reset-modal"
+    onclick="if(event.target===this) closeResetModal()"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-inkMain/30 backdrop-blur-xs p-4"
+  >
+    <div class="modal-pop bg-white rounded-[28px] border border-violetBorder shadow-glass w-full max-w-sm p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-violetSoft text-violetDeep flex items-center justify-center text-2xl mx-auto mb-3">
+        🐘
+      </div>
+      <h2 class="text-base font-black text-inkMain mb-2">
+        初期リストに戻しますか？
+      </h2>
+      <p class="text-xs text-inkSub leading-relaxed mb-5">
+        現在のチェック状態や、追加したジャンル・アイテムはすべて初期状態にリセットされます。
+      </p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="py-2.5 rounded-xl bg-violetBase hover:bg-violetTint text-inkSub font-bold text-sm transition-colors cursor-pointer"
+        >
+          やめる
+        </button>
+        <button
+          type="button"
+          onclick="executeReset()"
+          class="py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-400 to-purple-500 text-white font-bold text-sm shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+        >
+          初期に戻す
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 bg-inkMain/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg transition-all duration-300 whitespace-nowrap"
+  ></div>
+
+  <script>
+    const STORAGE_KEY = 'thailand_dodgeball_violet_v1';
+
+    // タイ遠征ドッジボール世界選手権に特化したデフォルトデータ
+    const DEFAULT_DATA = {
+      packing: [
+        {
+          id: 'p-dodgeball',
+          title: 'ドッジボール用品',
+          emoji: '🏐',
+          items: [
+            { id: 'pd1', name: 'ユニフォーム上下・予備', note: '背番号・チーム規定を確認', checked: false },
+            { id: 'pd2', name: 'インドアシューズ', note: 'ロスト対策で機内持ち込み推奨', checked: false },
+            { id: 'pd3', name: 'サポーター・膝当て', note: '予備もあると安心', checked: false },
+            { id: 'pd4', name: 'テーピング', note: 'ハサミは預け入れ荷物へ', checked: false },
+            { id: 'pd5', name: 'ボールバッグ・空気入れ等', note: '針の予備も忘れずに', checked: false }
+          ]
+        },
+        {
+          id: 'p-docs',
+          title: '貴重品・書類',
+          emoji: '🛂',
+          items: [
+            { id: 'pc1', name: 'パスポート', note: '残存有効期間6ヶ月以上を確認', checked: false },
+            { id: 'pc2', name: '航空券Eチケット', note: 'スマホ保存＆印刷控え', checked: false },
+            { id: 'pc3', name: '海外旅行保険証', note: '緊急連絡先をメモ', checked: false },
+            { id: 'pc4', name: 'タイバーツ現金・クレジットカード', note: '分散して保管', checked: false },
+            { id: 'pc5', name: 'スマホ・充電器・変換プラグ', note: 'モバイルバッテリーは機内へ', checked: false }
+          ]
+        },
+        {
+          id: 'p-clothes',
+          title: '衣類・洗面用具',
+          emoji: '👕',
+          items: [
+            { id: 'pw1', name: '練習着・着替え多め', note: '汗をかくので余裕を持って', checked: false },
+            { id: 'pw2', name: '羽織もの（パーカー等）', note: '会場や移動バスの冷房対策', checked: false },
+            { id: 'pw3', name: '日焼け止め・制汗シート', note: 'タイの強い日差し対策', checked: false },
+            { id: 'pw4', name: '歯ブラシ・スキンケア', note: '現地ホテルに無い場合あり', checked: false }
+          ]
+        },
+        {
+          id: 'p-care',
+          title: 'ケア・タイ対策',
+          emoji: '🌴',
+          items: [
+            { id: 'pt1', name: '経口補水液パウダー・塩分チャージ', note: '暑さ・熱中症対策に必須', checked: false },
+            { id: 'pt2', name: '整腸剤・常備薬', note: '水や食事の変化によるお腹対策', checked: false },
+            { id: 'pt3', name: '虫除けスプレー', note: '屋外移動時の対策', checked: false },
+            { id: 'pt4', name: '除菌ウェットティッシュ', note: '外出先や食事前に便利', checked: false }
+          ]
+        }
+      ],
+      shopping: [
+        {
+          id: 's-prep',
+          title: '手続き・アプリ',
+          emoji: '📱',
+          items: [
+            { id: 'sp1', name: 'タイデジタル到着カード(TDAC)登録', note: '出発前にオンライン登録', checked: false },
+            { id: 'sp2', name: '海外旅行保険加入', note: 'スポーツ中のケガ補償も確認', checked: false },
+            { id: 'sp3', name: 'eSIM / Wi-Fi手配', note: '現地でスムーズにネット接続', checked: false },
+            { id: 'sp4', name: '配車アプリGrab登録・決済設定', note: 'SMS認証は日本で完了させる', checked: false }
+          ]
+        },
+        {
+          id: 's-buy',
+          title: '買い出しアイテム',
+          emoji: '🛍️',
+          items: [
+            { id: 'sb1', name: '機内持ち込み用クリアポーチ', note: '液体物制限（100ml以下）対策', checked: false },
+            { id: 'sb2', name: '圧縮袋', note: 'ユニフォームや着替えをコンパクトに', checked: false },
+            { id: 'sb3', name: '経口補水液・補給食', note: '試合合間のエネルギー補給用', checked: false },
+            { id: 'sb4', name: 'テーピング予備', note: '遠征日数分をしっかり確保', checked: false }
+          ]
+        }
+      ]
+    };
+
+    const EMOJI_OPTIONS = ['🏐', '🐘', '💜', '✨', '👕', '🛂', '🌴', '🛍️', '📱', '💊', '👟', '🎀'];
+
+    let state = loadState();
+    let activeTab = 'packing';
+    let selectedEmoji = '💜';
+    let cheerTimeout = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.packing) && Array.isArray(parsed.shopping)) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        // 読み込み失敗時はデフォルトを使用
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // ストレージ容量制限等のエラー無視
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const packingBtn = document.getElementById('tab-packing');
+      const shoppingBtn = document.getElementById('tab-shopping');
+
+      const activeClasses = 'py-3.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-violetMain to-purple-500 text-white shadow-pill';
+      const inactiveClasses = 'py-3.5 px-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-white/90 text-inkSub border border-violetBorder hover:border-violetMain hover:text-violetDeep';
+
+      packingBtn.className = tab === 'packing' ? activeClasses : inactiveClasses;
+      shoppingBtn.className = tab === 'shopping' ? activeClasses : inactiveClasses;
+
+      render();
+    }
+
+    function render() {
+      renderProgress();
+      renderCategories();
+    }
+
+    function renderProgress() {
+      const categories = state[activeTab];
+      let total = 0;
+      let done = 0;
+
+      categories.forEach(cat => {
+        cat.items.forEach(item => {
+          total++;
+          if (item.checked) done++;
+        });
+      });
+
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('progress-label').textContent =
+        activeTab === 'packing' ? '🧳 パッキングの進捗' : '🛒 事前準備・買い物の進捗';
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-count').textContent = `(${done}/${total})`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      const speech = document.getElementById('elephant-speech');
+      const mascot = document.getElementById('elephant-mascot');
+
+      if (total === 0) {
+        speech.textContent = '下のボタンからアイテムを追加してね🐘✨';
+        mascot.classList.remove('complete');
+      } else if (percent === 0) {
+        speech.textContent = activeTab === 'packing'
+          ? 'パオ〜ン！タイ遠征の荷造りをはじめよう🐘💜'
+          : '出発前の手続き＆買い出しを進めよう🐘✨';
+        mascot.classList.remove('complete');
+      } else if (percent < 50) {
+        speech.textContent = `ナイスキャッチ！順調だゾウ🐘🏐（${percent}%達成）`;
+        mascot.classList.remove('complete');
+      } else if (percent < 100) {
+        speech.textContent = `あと少しでコンプリート！ファイトだゾウ🐘💜（${percent}%）`;
+        mascot.classList.remove('complete');
+      } else {
+        speech.textContent = '100%完了！タイで世界一を目指そう🇹🇭🏆✨';
+        mascot.classList.add('complete');
+      }
+    }
+
+    function triggerElephantCheer() {
+      const mascot = document.getElementById('elephant-mascot');
+      mascot.classList.remove('cheer');
+      void mascot.offsetWidth;
+      mascot.classList.add('cheer');
+      clearTimeout(cheerTimeout);
+      cheerTimeout = setTimeout(() => {
+        mascot.classList.remove('cheer');
+      }, 1200);
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-list');
+      const categories = state[activeTab];
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const doneCount = cat.items.filter(item => item.checked).length;
+        const card = document.createElement('section');
+        card.className = 'bg-white/95 backdrop-blur-xs rounded-[26px] border border-violetBorder/80 shadow-glass overflow-hidden transition-all';
+
+        const itemsHtml = cat.items.map(item => `
+          <li class="group flex items-center justify-between gap-2.5 py-2.5 px-1.5 border-b border-violetSoft/80 last:border-b-0 transition-opacity">
+            <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                class="custom-check mt-0.5"
+                ${item.checked ? 'checked' : ''}
+                onchange="toggleItem('${cat.id}', '${item.id}')"
+              />
+              <span class="flex flex-col min-w-0">
+                <span class="text-sm sm:text-[15px] font-bold break-words transition-colors ${item.checked ? 'line-through text-inkSub/50' : 'text-inkMain'}">
+                  ${escapeHtml(item.name)}
+                </span>
+                ${item.note ? `<span class="text-xs font-medium mt-0.5 ${item.checked ? 'text-inkSub/40' : 'text-inkSub'}">${escapeHtml(item.note)}</span>` : ''}
+              </span>
+            </label>
+            <button
+              type="button"
+              onclick="deleteItem('${cat.id}', '${item.id}')"
+              title="アイテムを削除"
+              class="w-7 h-7 rounded-xl text-inkSub/50 hover:text-fuchsia-500 hover:bg-violetSoft flex items-center justify-center text-xs shrink-0 transition-colors cursor-pointer sm:opacity-60 sm:group-hover:opacity-100"
+            >
+              ✕
+            </button>
+          </li>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-violetBase to-white border-b border-violetBorder/60 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-2xl bg-violetSoft border border-violetBorder/70 flex items-center justify-center text-lg shrink-0">
+                ${escapeHtml(cat.emoji)}
+              </span>
+              <h2 class="text-sm sm:text-base font-black text-inkMain truncate">
+                ${escapeHtml(cat.title)}
+              </h2>
+              <span class="font-display text-xs font-bold text-violetDeep bg-violetSoft px-2.5 py-0.5 rounded-full shrink-0">
+                ${doneCount}/${cat.items.length}
+              </span>
+            </div>
+            <button
+              type="button"
+              onclick="deleteCategory('${cat.id}')"
+              title="ジャンルを削除"
+              class="w-8 h-8 rounded-xl text-inkSub/50 hover:text-fuchsia-500 hover:bg-violetSoft flex items-center justify-center text-sm shrink-0 transition-colors cursor-pointer"
+            >
+              🗑️
+            </button>
+          </div>
+
+          <ul class="px-3.5 sm:px-4 py-1">
+            ${itemsHtml || '<li class="py-4 text-center text-xs font-medium text-inkSub">下のフォームからアイテムを追加できます👇</li>'}
+          </ul>
+
+          <form onsubmit="addItem(event, '${cat.id}')" class="px-3.5 sm:px-4 pb-3.5 pt-2 bg-violetBase/40 flex items-center gap-2">
+            <input
+              type="text"
+              name="name"
+              required
+              maxlength="40"
+              placeholder="＋ アイテムを追加"
+              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-violetBorder focus:border-violetMain outline-none text-xs sm:text-sm font-bold text-inkMain placeholder:text-inkSub/50 placeholder:font-medium transition-colors"
+            />
+            <input
+              type="text"
+              name="note"
+              maxlength="30"
+              placeholder="メモ(任意)"
+              class="w-24 sm:w-28 px-2.5 py-2 rounded-xl bg-white border border-violetBorder focus:border-violetMain outline-none text-xs font-medium text-inkMain placeholder:text-inkSub/50 transition-colors"
+            />
+            <button
+              type="submit"
+              class="px-3.5 py-2 rounded-xl bg-violetSoft hover:bg-violetMain text-violetDeep hover:text-white font-bold text-xs sm:text-sm shrink-0 transition-colors cursor-pointer"
+            >
+              追加
+            </button>
+          </form>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function toggleItem(catId, itemId) {
+      const cat = state[activeTab].find(c => c.id === catId);
+      if (!cat) return;
+      const item = cat.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.checked = !item.checked;
+      saveState();
+
+      if (item.checked) {
+        triggerElephantCheer();
+      }
+      render();
+    }
+
+    function addItem(event, catId) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.elements.name.value.trim();
+      const note = form.elements.note.value.trim();
+      if (!name) return;
+
+      const cat = state[activeTab].find(c => c.id === catId);
+      if (!cat) return;
+
+      cat.items.push({
+        id: 'item-' + Date.now() + Math.random().toString(36).slice(2, 5),
+        name,
+        note,
+        checked: false
+      });
+
+      saveState();
+      render();
+      showToast(`「${name}」を追加しました 💜`);
+    }
+
+    function deleteItem(catId, itemId) {
+      const cat = state[activeTab].find(c => c.id === catId);
+      if (!cat) return;
+      cat.items = cat.items.filter(i => i.id !== itemId);
+      saveState();
+      render();
+    }
+
+    function deleteCategory(catId) {
+      const cat = state[activeTab].find(c => c.id === catId);
+      if (!cat) return;
+      state[activeTab] = state[activeTab].filter(c => c.id !== catId);
+      saveState();
+      render();
+      showToast(`「${cat.title}」を削除しました`);
+    }
+
+    // ジャンル追加モーダル制御
+    function initEmojiGrid() {
+      const grid = document.getElementById('emoji-grid');
+      grid.innerHTML = EMOJI_OPTIONS.map(emoji => `
+        <button
+          type="button"
+          onclick="selectEmoji('${emoji}', this)"
+          class="emoji-choice h-10 rounded-xl text-lg flex items-center justify-center border transition-all cursor-pointer ${emoji === selectedEmoji ? 'bg-violetSoft border-violetMain scale-105' : 'bg-violetBase border-transparent hover:bg-violetSoft/60'}"
+        >
+          ${emoji}
+        </button>
+      `).join('');
+    }
+
+    function selectEmoji(emoji, btn) {
+      selectedEmoji = emoji;
+      document.querySelectorAll('.emoji-choice').forEach(el => {
+        el.className = 'emoji-choice h-10 rounded-xl text-lg flex items-center justify-center border transition-all cursor-pointer bg-violetBase border-transparent hover:bg-violetSoft/60';
+      });
+      btn.className = 'emoji-choice h-10 rounded-xl text-lg flex items-center justify-center border transition-all cursor-pointer bg-violetSoft border-violetMain scale-105';
+    }
+
+    function openCategoryModal() {
+      const modal = document.getElementById('category-modal');
+      const input = document.getElementById('new-category-name');
+      input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.focus();
+    }
+
+    function closeCategoryModal() {
+      const modal = document.getElementById('category-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addCategory() {
+      const input = document.getElementById('new-category-name');
+      const title = input.value.trim();
+      if (!title) {
+        input.focus();
+        return;
+      }
+
+      state[activeTab].push({
+        id: 'cat-' + Date.now(),
+        title,
+        emoji: selectedEmoji,
+        items: []
+      });
+
+      saveState();
+      closeCategoryModal();
+      render();
+      triggerElephantCheer();
+      showToast(`${selectedEmoji} 「${title}」を追加しました！`);
+    }
+
+    document.getElementById('new-category-name').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCategory();
+      }
+    });
+
+    // リセットモーダル制御
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeReset() {
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      closeResetModal();
+      render();
+      showToast('初期リストに戻しました 🐘💜');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-y-6', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('translate-y-6', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 初期描画
+    initEmojiGrid();
+    render();
+  </script>
+</body>
+</html>
